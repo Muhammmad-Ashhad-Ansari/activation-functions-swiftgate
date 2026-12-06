@@ -1,0 +1,15 @@
+Report.*
+# downloaded datasets (re-created by data_loader.py)
+data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

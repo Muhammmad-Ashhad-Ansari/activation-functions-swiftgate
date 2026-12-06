@@ -1,0 +1,7 @@
+activation,forward_ms,forward_backward_ms
+relu,0.1156,0.5307
+leaky_relu,0.1187,0.3683
+elu,0.7615,1.0226
+swish,0.4988,1.8897
+tanh,0.5280,0.9544
+swiftgate,2.0282,4.3285
