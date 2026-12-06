@@ -1,6 +1,6 @@
 # ANN Assignment #1: Activation Functions in Feedforward Networks
 
-Muhammad Ashhad | BS(AI) | Iqra University | Artificial Neural Networks
+Muhammad Ashhad | BS(CS) | Iqra University | Artificial Neural Networks
 
 This package compares six activation functions (ReLU, Leaky ReLU, ELU, Swish, Tanh and one custom function, **SwiftGate**) in the same feedforward network on MNIST, Fashion-MNIST and Wine Quality, with 3 random seeds each.
 
