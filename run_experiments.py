@@ -23,7 +23,7 @@ Every finished run is saved to results/runs/<dataset>_<activation>_seed<seed>.js
 If you stop the script and start it again, finished runs are skipped.
 
 Examples
-    py -3.14 run_experiments.py                                   # everything (5 acts x 3 datasets x 3 seeds)
+    py -3.14 run_experiments.py                                   # everything (6 acts x 3 datasets x 3 seeds = 54 runs)
     py -3.14 run_experiments.py --datasets wine_quality --seeds 42 --max_epochs 5     # quick smoke test
     py -3.14 run_experiments.py --aggregate_only                  # only rebuild Results.csv and plots
 """

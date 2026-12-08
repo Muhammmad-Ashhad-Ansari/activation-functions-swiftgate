@@ -1,4 +1,6 @@
 Report.*
+# the report itself must be part of the submission package
+!Report.pdf
 # downloaded datasets (re-created by data_loader.py)
 data/
 

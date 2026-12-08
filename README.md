@@ -41,14 +41,14 @@ Mean ± standard deviation over 3 seeds (42, 123, 999), same network, hyperparam
 | `results/Results_per_seed.csv` | Raw numbers, one row per run (54 rows) |
 | `results/activation_benchmark.csv` | Output of the activation benchmark |
 | `results/runs/*.json` | Full history of every run (loss curves, epoch times) |
-| `results/plots/` | All figures used in the report |
+| `results/plots/` | All generated plots: 8 of them are embedded in `Report.pdf`, plus `convergence_wine_quality.png`, which is generated but not embedded |
 
 ## Setup
 
 Python 3.14 was used for the reported runs (Windows, CPU only, 4 threads).
 
 ```
-py -3.14 -m pip install torch torchvision numpy pandas scikit-learn matplotlib
+py -3.14 -m pip install -r requirements.txt
 ```
 
 Use the same interpreter for installing and running (`py -3.14 ...`). A plain `python` command may point to a different installation.
@@ -77,7 +77,20 @@ Useful options of `run_experiments.py`:
 --aggregate_only      # only rebuild Results.csv and the loss curves from the saved runs
 ```
 
-Quick test (about 1 minute): `py -3.14 run_experiments.py --datasets wine_quality --seeds 42 --max_epochs 5`. Delete the `results` folder afterwards, otherwise these short runs are reused.
+Quick test (about 1 minute): `py -3.14 run_experiments.py --datasets wine_quality --seeds 42 --max_epochs 5`.
+
+`results/runs/` is pre-populated with the 54 completed runs, so that command skips every run and trains nothing until the folder is moved aside. Back it up first, for example:
+
+```
+move results\runs results\runs_backup
+py -3.14 run_experiments.py --datasets wine_quality --seeds 42 --max_epochs 5
+del /q results\runs\*
+move results\runs_backup results\runs
+```
+
+The short test therefore writes 6 throwaway JSON files that the two `move` commands remove again, and the 54 finished runs come back untouched.
+
+Do not use `--force` for a quick test: it would overwrite the finished runs.
 
 ## Experimental setup
 

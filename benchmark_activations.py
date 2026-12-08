@@ -9,7 +9,7 @@ many times, and keeps the median.
 
     py -3.14 benchmark_activations.py
 
-The measurement is repeated in ROUNDS interleaved rounds (every activation once per round) and the
+The measurement is repeated in 7 interleaved rounds (every activation once per round) and the
 final number is the median over rounds, so a slow moment of the CPU hits every activation
 equally instead of ruining one of them. Close other programs first for a cleaner measurement.
 Output: results/activation_benchmark.csv
